@@ -1,0 +1,605 @@
+
+.experience-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 110px 7% 35px;
+  background:
+    radial-gradient(
+      ellipse at 50% 55%,
+      color-mix(in srgb, var(--experience-color) 10%, transparent),
+      transparent 48%
+    ),
+    #080808;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 0.5s ease;
+}
+
+.experience-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.experience-background-word {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Anton", sans-serif;
+  font-size: clamp(100px, 20vw, 300px);
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.025);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.experience-heading {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.experience-heading > span {
+  display: block;
+  margin-bottom: 15px;
+  color: var(--experience-color);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+.experience-heading h2 {
+  margin: 0;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(48px, 7vw, 90px);
+  line-height: 0.95;
+  letter-spacing: 1px;
+}
+
+.experience-heading h2 strong {
+  color: var(--experience-color);
+  font-weight: inherit;
+}
+
+.experience-heading p {
+  margin-top: 20px;
+  color: #888;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* VISUAL DO PRODUTO */
+
+.experience-visual {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 48vw, 600px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 5px auto 0;
+  isolation: isolate;
+}
+
+.experience-glow {
+  position: absolute;
+  width: min(65%, 550px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--experience-color);
+  filter: blur(130px);
+  opacity: 0.18;
+  pointer-events: none;
+  transition: background 0.5s ease;
+  z-index: 0;
+}
+
+.experience-image {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.55));
+}
+
+/* PARTICULAS EM ORBITA */
+
+.experience-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.particle-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(
+    in srgb,
+    var(--experience-color) 12%,
+    transparent
+  );
+  border-radius: 50%;
+}
+
+.experience-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--experience-color);
+  box-shadow:
+    0 0 8px var(--experience-color),
+    0 0 18px var(--experience-color);
+  transform: translate(-50%, -50%);
+}
+
+.particle-orbit:nth-child(2) .experience-particle {
+  width: 4px;
+  height: 4px;
+}
+
+.particle-orbit:nth-child(3) .experience-particle {
+  width: 3px;
+  height: 3px;
+}
+
+/* INFORMAÇÕES DO SABOR */
+
+.experience-info {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-top: -15px;
+}
+
+.experience-info > span {
+  color: var(--experience-color);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.experience-info h3 {
+  margin: 10px 0;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  letter-spacing: 2px;
+}
+
+.experience-info p {
+  color: #888;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* CARROSSEL DE SABORES */
+
+.experience-selector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 55px auto 0;
+  max-width: 850px;
+}
+
+.experience-option {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 12px;
+  border: 1px solid #292929;
+  background: rgba(255, 255, 255, 0.015);
+  color: #666;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.experience-option:hover {
+  border-color: var(--option-color);
+  color: #fff;
+}
+
+.experience-option.active {
+  border-color: var(--option-color);
+  background: color-mix(in srgb, var(--option-color) 9%, transparent);
+  color: #fff;
+}
+
+.experience-option-number {
+  font-size: 9px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+}
+
+.experience-option-name {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(15px, 2vw, 22px);
+  letter-spacing: 1px;
+}
+
+.experience-option-line {
+  width: 0;
+  height: 2px;
+  background: var(--option-color);
+  transition: width 0.35s ease;
+}
+
+.experience-option.active .experience-option-line {
+  width: 100%;
+}
+
+/* RODAPÉ */
+
+.experience-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 75px;
+  padding-top: 20px;
+  border-top: 1px solid #222;
+  color: #666;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* COMPOSIÇÃO DOS SABORES */
+
+.original-visual {
+  isolation: isolate;
+}
+
+.original-composition {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.original-motion {
+  position: absolute;
+  pointer-events: none;
+}
+
+.original-motion img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* AMORAS - ORIGINAL */
+
+.original-blackberries {
+  z-index: 1;
+  width: 78%;
+  height: 85%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* FRAMBOESAS - BLUE */
+
+.blue-raspberries {
+  z-index: 1;
+  width: 78%;
+  height: 85%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* KIWI - TROPICAL */
+
+.tropical-kiwi {
+  z-index: 3;
+  width: 34%;
+  height: 43%;
+  right: 19%;
+  top: 5%;
+}
+
+/* LIMÃO - TROPICAL */
+
+.tropical-lime {
+  z-index: 3;
+  width: 34%;
+  height: 43%;
+  left: 19%;
+  bottom: 13%;
+}
+
+/* MIRTILOS - ORIGINAL */
+
+.original-blueberries {
+  z-index: 3;
+  width: 34%;
+  height: 38%;
+  left: 44%;
+  top: 0;
+}
+
+/* GELO PARADO */
+
+.original-ice-one {
+  z-index: 3;
+  width: 30%;
+  height: 50%;
+  right: 18%;
+  top: 45%;
+}
+
+/* GELOS CAINDO */
+
+.original-falling-ice {
+  z-index: 4;
+  width: 38%;
+  height: 50%;
+  left: 14%;
+  top: 0;
+}
+
+/* LATA */
+
+.original-can {
+  position: absolute;
+  z-index: 5;
+  width: 38%;
+  height: 95%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -56%);
+}
+
+.original-can-motion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.original-can-motion > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.original-can-motion .original-water-drops {
+  z-index: 2;
+}
+
+/* RESPONSIVIDADE DA COMPOSIÇÃO */
+
+@media (max-width: 766px) {
+  .original-blackberries,
+  .blue-raspberries {
+    width: 105%;
+    height: 75%;
+  }
+
+  .original-blueberries {
+    width: 43%;
+    height: 32%;
+    left: -5%;
+    top: auto;
+    bottom: 8%;
+  }
+
+  /* TROPICAL - MESMAS POSIÇÕES DO DESKTOP */
+
+  .tropical-kiwi {
+    width: 34%;
+    height: 43%;
+    right: 19%;
+    top: 5%;
+  }
+
+  .tropical-lime {
+    width: 34%;
+    height: 43%;
+    left: 19%;
+    bottom: 13%;
+  }
+
+  .original-ice-one {
+    width: 38%;
+    height: 30%;
+    right: -5%;
+    top: 8%;
+  }
+
+  .original-falling-ice {
+    width: 42%;
+    height: 38%;
+    left: -5%;
+  }
+
+  .original-can {
+    width: 65%;
+    height: 90%;
+  }
+}
+
+@media (max-width: 420px) {
+  .original-can {
+    width: 70%;
+  }
+}
+
+
+/* RESPONSIVIDADE DA COMPOSIÇÃO */
+
+@media (max-width: 766px) {
+  /* Mantém as mesmas posições e dimensões do desktop */
+  .original-blackberries,
+  .blue-raspberries {
+    width: 78%;
+    height: 85%;
+    left: 50%;
+    top: 50%;
+  }
+
+  .original-blueberries {
+    width: 34%;
+    height: 38%;
+    left: 44%;
+    top: 0;
+    bottom: auto;
+  }
+
+  .tropical-kiwi {
+    width: 34%;
+    height: 43%;
+    right: 19%;
+    top: 5%;
+  }
+
+  .tropical-lime {
+    width: 34%;
+    height: 43%;
+    left: 19%;
+    bottom: 13%;
+  }
+
+  .original-ice-one {
+    width: 30%;
+    height: 50%;
+    right: 18%;
+    top: 45%;
+  }
+
+  .original-falling-ice {
+    width: 38%;
+    height: 50%;
+    left: 14%;
+    top: 0;
+  }
+
+  .original-can {
+    width: 38%;
+    height: 95%;
+  }
+}
+
+@media (max-width: 636px) {
+  .original-can {
+    width: 43%;
+  }
+}
+
+@media (max-width: 393px) {
+  .original-can {
+    width: 50%;
+  }
+}
+
+
+/* TABLETS E CELULARES */
+
+@media (max-width: 766px) {
+  .experience-section {
+    min-height: auto;
+    padding: 90px 5% 30px;
+  }
+
+  .experience-heading h2 {
+    font-size: clamp(43px, 10vw, 65px);
+  }
+
+  .experience-heading > span {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .experience-visual {
+    height: 390px;
+    margin-top: 15px;
+  }
+
+  .experience-glow {
+    width: 75%;
+    filter: blur(85px);
+  }
+
+  .experience-info {
+    margin-top: -5px;
+  }
+
+  .experience-selector {
+    gap: 6px;
+    margin-top: 35px;
+  }
+
+  .experience-option {
+    padding: 12px 7px;
+    gap: 9px;
+  }
+
+  .experience-option-number {
+    font-size: 8px;
+  }
+
+  .experience-option-name {
+    font-size: 13px;
+  }
+
+  .experience-footer {
+    margin-top: 55px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .experience-particle {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+@media (max-width: 420px) {
+  .experience-visual {
+    height: 320px;
+  }
+
+  .experience-heading p {
+    font-size: 11px;
+  }
+
+  .experience-info p {
+    font-size: 11px;
+  }
+
+  .experience-option-name {
+    font-size: 11px;
+  }
+
+  .experience-footer {
+    font-size: 7px;
+  }
+}

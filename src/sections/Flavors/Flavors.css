@@ -1,0 +1,235 @@
+
+.flavors-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 100px 7% 35px;
+  background: #080808;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.flavors-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* HEADER */
+
+.flavors-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 65px;
+}
+
+.flavors-overline {
+  display: block;
+  color: #777;
+  font-family: "Anton", sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.flavors-header h2 {
+  margin: 0;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(45px, 7vw, 90px);
+  line-height: 0.9;
+  letter-spacing: -2px;
+}
+
+.flavors-header h2 span {
+  color: #777;
+}
+
+.flavors-header p {
+  color: #777;
+  font-family: "Anton", sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 2px;
+  text-align: right;
+}
+
+/* COLLECTION GRID */
+
+.flavors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+.flavor-card {
+  position: relative;
+  min-width: 0;
+  padding: 20px 15px 22px;
+  border: 1px solid #222;
+  background: linear-gradient(145deg, #111, #090909);
+  overflow: hidden;
+  transition: border-color 0.4s ease;
+}
+
+.flavor-card:hover {
+  border-color: var(--card-color);
+}
+
+/* NUMBER */
+
+.flavor-number {
+  position: relative;
+  z-index: 2;
+  color: #555;
+  font-family: "Anton", sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* PRODUCT IMAGE */
+
+.flavor-image {
+  position: relative;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flavor-image-glow {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: var(--card-color);
+  filter: blur(85px);
+  opacity: 0.16;
+  transition: opacity 0.4s ease;
+}
+
+.flavor-card:hover .flavor-image-glow {
+  opacity: 0.35;
+}
+
+.flavor-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.6));
+}
+
+/* EMPTY SLOT FOR THE TRAVELING CAN */
+
+.flavor-image-empty {
+  position: relative;
+  isolation: isolate;
+}
+
+.flavor-image-empty .flavor-image-glow {
+  opacity: 0.08;
+}
+
+/* FLAVOR INFORMATION */
+
+.flavor-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid #292929;
+  padding-top: 20px;
+}
+
+.flavor-info h3 {
+  margin: 0 0 7px;
+  font-family: "Anton", sans-serif;
+  font-size: 27px;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.flavor-card:hover .flavor-info h3 {
+  color: var(--card-color);
+}
+
+.flavor-info div span {
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.flavor-arrow {
+  color: var(--card-color);
+  font-size: 25px;
+}
+
+/* FOOTER */
+
+.flavors-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 70px;
+  padding-top: 20px;
+  border-top: 1px solid #222;
+  color: #666;
+  font-family: "Anton", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .flavors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flavor-image {
+    height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .flavors-section {
+    padding: 80px 6% 30px;
+  }
+
+  .flavors-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .flavors-header p {
+    text-align: left;
+  }
+
+  .flavors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .flavor-card {
+    padding: 13px 10px 16px;
+  }
+
+  .flavor-image {
+    height: 230px;
+  }
+
+  .flavor-info h3 {
+    font-size: 20px;
+  }
+
+  .flavor-info div span {
+    font-size: 7px;
+  }
+
+  .flavors-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
